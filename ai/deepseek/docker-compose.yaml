@@ -16,7 +16,8 @@ services:
       - deepseek_data:/app/data
     ports:
       - "8000:8000"
-    restart: unless-stopped    environment:
+    restart: unless-stopped
+    environment:
       - MODEL_PATH=${MODEL_PATH:-/app/models}
       - CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
     deploy:

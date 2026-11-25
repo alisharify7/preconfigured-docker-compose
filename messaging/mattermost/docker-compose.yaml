@@ -12,7 +12,8 @@ services:
   postgres:
     image: postgres:15
     container_name: mattermost-postgres
-    restart: unless-stopped    environment:
+    restart: unless-stopped
+    environment:
       - POSTGRES_USER=${POSTGRES_USER:-mmuser}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-mmuser_password}
       - POSTGRES_DB=${POSTGRES_DB:-mattermost}
@@ -25,7 +26,8 @@ services:
     image: mattermost/mattermost-team-edition:latest
     container_name: mattermost
     depends_on:
-      - postgres    environment:
+      - postgres
+    environment:
       - MM_USERNAME=${MM_USERNAME:-mmuser}
       - MM_PASSWORD=${MM_PASSWORD:-mmuser_password}
       - MM_DBNAME=${MM_DBNAME:-mattermost}

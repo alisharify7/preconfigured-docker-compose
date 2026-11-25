@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search ready-to-use Docker Compose examples by service or category.">
+  <title>Docker Compose Collection</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #0c1320; color: #eef4fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1120px; margin: auto; padding: 48px 24px 80px; }
+    a { color: inherit; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-weight: 750; letter-spacing: -.02em; }
+    .repo { color: #a8b8ca; text-decoration: none; }
+    .repo:hover, .repo:focus-visible { color: #7bd5e6; text-decoration: underline; }
+    h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.08; letter-spacing: -.055em; margin: 84px 0 20px; max-width: 750px; }
+    .intro { color: #b7c6d5; font-size: 1.125rem; max-width: 650px; margin: 0 0 42px; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    input, select { background: #172436; color: #fff; border: 1px solid #3b5267; border-radius: 10px; padding: 14px 16px; font: inherit; }
+    input { flex: 1 1 320px; }
+    select { flex: 0 1 230px; }
+    input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #76d8e8; outline-offset: 3px; }
+    input::placeholder { color: #a9b8c7; }
+    #count { color: #a8b8ca; margin-bottom: 16px; min-height: 1.5em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+    .card { display: block; min-height: 168px; padding: 22px; border: 1px solid #31485c; border-radius: 14px; background: #142235; text-decoration: none; transition: border-color .15s, transform .15s; }
+    .card:hover { border-color: #76d8e8; transform: translateY(-2px); }
+    .category { color: #79d2e2; font-size: .875rem; font-weight: 700; }
+    .name { display: block; font-size: 1.35rem; font-weight: 700; margin: 10px 0; }
+    .path { display: block; color: #a8b8ca; font-size: .875rem; overflow-wrap: anywhere; }
+    .empty { color: #b7c6d5; }
+    footer { margin-top: 48px; color: #a8b8ca; }
+    @media (max-width: 580px) { main { padding: 28px 18px 56px; } h1 { margin-top: 60px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="top" aria-label="Main navigation">
+      <span class="brand">🐳 Compose Collection</span>
+      <a class="repo" href="https://github.com/alisharify7/preconfigured-docker-compose">GitHub repository</a>
+    </nav>
+    <h1>Find a Compose stack.</h1>
+    <p class="intro">Browse self-hosted services and open the Compose file in GitHub. Copy its sample environment file before starting a stack.</p>
+    <div class="controls">
+      <input id="query" type="search" aria-label="Search services" placeholder="Search services or file paths…" autocomplete="off">
+      <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+    </div>
+    <div id="count" role="status" aria-live="polite">Loading catalog…</div>
+    <div id="results" class="grid"></div>
+    <footer>Each Compose file is an independent example. Review its settings before deployment.</footer>
+  </main>
+  <script>
+    const query = document.getElementById('query');
+    const category = document.getElementById('category');
+    const count = document.getElementById('count');
+    const results = document.getElementById('results');
+    let catalog = [];
+
+    function render() {
+      const term = query.value.trim().toLocaleLowerCase();
+      const selected = category.value;
+      const matches = catalog.filter(item =>
+        (!selected || item.category === selected) &&
+        `${item.name} ${item.category} ${item.path}`.toLocaleLowerCase().includes(term)
+      );
+      results.replaceChildren();
+      count.textContent = `${matches.length} of ${catalog.length} Compose files`;
+      if (!matches.length) {
+        const empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = 'No matching stacks. Try another search or category.';
+        results.append(empty);
+      }
+      for (const item of matches) {
+        const card = document.createElement('a');
+        card.className = 'card';
+        card.href = item.url;
+        const label = document.createElement('span');
+        label.className = 'category';
+        label.textContent = item.category;
+        const name = document.createElement('span');
+        name.className = 'name';
+        name.textContent = item.name;
+        const path = document.createElement('span');
+        path.className = 'path';
+        path.textContent = item.path;
+        card.append(label, name, path);
+        results.append(card);
+      }
+    }
+
+    fetch('./catalog.json')
+      .then(response => { if (!response.ok) throw new Error('Catalog unavailable'); return response.json(); })
+      .then(data => {
+        catalog = data;
+        for (const name of [...new Set(data.map(item => item.category))].sort()) {
+          const option = document.createElement('option');
+          option.value = option.textContent = name;
+          category.append(option);
+        }
+        render();
+      })
+      .catch(() => { count.textContent = 'Catalog could not be loaded. Please try again later.'; });
+    query.addEventListener('input', render);
+    category.addEventListener('change', render);
+  </script>
+</body>
+</html>

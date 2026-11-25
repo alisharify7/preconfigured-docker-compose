@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Deepseek",
+    "category": "AI",
+    "path": "ai/deepseek/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/ai/deepseek/docker-compose.yaml"
+  },
+  {
+    "name": "Flowise",
+    "category": "AI",
+    "path": "ai/flowise/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/ai/flowise/docker-compose.yaml"
+  },
+  {
+    "name": "n8n",
+    "category": "AI",
+    "path": "ai/n8n/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/ai/n8n/docker-compose.yaml"
+  },
+  {
+    "name": "Ollama",
+    "category": "AI",
+    "path": "ai/ollama/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/ai/ollama/docker-compose.yaml"
+  },
+  {
+    "name": "Authentik",
+    "category": "Auth",
+    "path": "auth/authentik/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/auth/authentik/docker-compose.yaml"
+  },
+  {
+    "name": "Gitlab Ce",
+    "category": "CI/CD",
+    "path": "ci-cd/gitlab-ce/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/ci-cd/gitlab-ce/docker-compose.yaml"
+  },
+  {
+    "name": "Gitlab Runner",
+    "category": "CI/CD",
+    "path": "ci-cd/gitlab-runner/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/ci-cd/gitlab-runner/docker-compose.yaml"
+  },
+  {
+    "name": "Jenkins",
+    "category": "CI/CD",
+    "path": "ci-cd/jenkins/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/ci-cd/jenkins/docker-compose.yaml"
+  },
+  {
+    "name": "Minio",
+    "category": "Database",
+    "path": "database/minio/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/database/minio/docker-compose.yaml"
+  },
+  {
+    "name": "Mongodb",
+    "category": "Database",
+    "path": "database/mongodb/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/database/mongodb/docker-compose.yaml"
+  },
+  {
+    "name": "Mysql",
+    "category": "Database",
+    "path": "database/mysql/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/database/mysql/docker-compose.yaml"
+  },
+  {
+    "name": "PostgreSQL + pgAdmin",
+    "category": "Database",
+    "path": "database/postgres-pgadmin/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/database/postgres-pgadmin/docker-compose.yaml"
+  },
+  {
+    "name": "Redis + Redis UI",
+    "category": "Database",
+    "path": "database/redis-redisUI/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/database/redis-redisUI/docker-compose.yaml"
+  },
+  {
+    "name": "SQL Server",
+    "category": "Database",
+    "path": "database/sqlserver/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/database/sqlserver/docker-compose.yaml"
+  },
+  {
+    "name": "Jira Atlasian",
+    "category": "Developer tools",
+    "path": "dev-tools/jira-atlasian/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/dev-tools/jira-atlasian/docker-compose.yaml"
+  },
+  {
+    "name": "Jupyter Notebook",
+    "category": "Developer tools",
+    "path": "dev-tools/jupyter-notebook/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/dev-tools/jupyter-notebook/docker-compose.yaml"
+  },
+  {
+    "name": "Nexus Repository Manager",
+    "category": "Developer tools",
+    "path": "dev-tools/nexus-repository-manager/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/dev-tools/nexus-repository-manager/docker-compose.yaml"
+  },
+  {
+    "name": "Portainer",
+    "category": "Developer tools",
+    "path": "dev-tools/portainer/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/dev-tools/portainer/docker-compose.yaml"
+  },
+  {
+    "name": "Sentry",
+    "category": "Error Tracking",
+    "path": "error-tracking/sentry/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/error-tracking/sentry/docker-compose.yaml"
+  },
+  {
+    "name": "Kong Gateway",
+    "category": "Gateway",
+    "path": "gateway/kong-gateway/compose/docker-compose.yml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/gateway/kong-gateway/compose/docker-compose.yml"
+  },
+  {
+    "name": "NGINX Proxy Manager",
+    "category": "Gateway",
+    "path": "gateway/nginx-proxy-manager/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/gateway/nginx-proxy-manager/docker-compose.yaml"
+  },
+  {
+    "name": "Mattermost",
+    "category": "Messaging",
+    "path": "messaging/mattermost/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/messaging/mattermost/docker-compose.yaml"
+  },
+  {
+    "name": "Mosquitto",
+    "category": "Messaging",
+    "path": "messaging/mosquitto/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/messaging/mosquitto/docker-compose.yaml"
+  },
+  {
+    "name": "Rabbitmq",
+    "category": "Messaging",
+    "path": "messaging/rabbitmq/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/messaging/rabbitmq/docker-compose.yaml"
+  },
+  {
+    "name": "Rocket Chat",
+    "category": "Messaging",
+    "path": "messaging/rocket-chat/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/messaging/rocket-chat/docker-compose.yaml"
+  },
+  {
+    "name": "Grafana",
+    "category": "Monitoring",
+    "path": "monitoring/grafana/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/monitoring/grafana/docker-compose.yaml"
+  },
+  {
+    "name": "Prometheus",
+    "category": "Monitoring",
+    "path": "monitoring/prometheus/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/monitoring/prometheus/docker-compose.yaml"
+  },
+  {
+    "name": "Solidping",
+    "category": "Monitoring",
+    "path": "monitoring/solidping/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/monitoring/solidping/docker-compose.yaml"
+  },
+  {
+    "name": "Teleport",
+    "category": "Monitoring",
+    "path": "monitoring/teleport/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/monitoring/teleport/docker-compose.yaml"
+  },
+  {
+    "name": "Uptime Kuma",
+    "category": "Monitoring",
+    "path": "monitoring/uptimeKUMA/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/monitoring/uptimeKUMA/docker-compose.yaml"
+  },
+  {
+    "name": "Notion",
+    "category": "Productivity",
+    "path": "productivity/notion/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/productivity/notion/docker-compose.yaml"
+  },
+  {
+    "name": "Elasticsearch",
+    "category": "Search",
+    "path": "search/elasticsearch/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/search/elasticsearch/docker-compose.yaml"
+  },
+  {
+    "name": "Elitist Search",
+    "category": "Search",
+    "path": "search/elitist-search/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/search/elitist-search/docker-compose.yaml"
+  },
+  {
+    "name": "Meilisearch",
+    "category": "Search",
+    "path": "search/meilisearch/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/search/meilisearch/docker-compose.yaml"
+  },
+  {
+    "name": "Airflow",
+    "category": "Workflow",
+    "path": "workflow/airflow/docker-compose.yaml",
+    "url": "https://github.com/alisharify7/preconfigured-docker-compose/blob/main/workflow/airflow/docker-compose.yaml"
+  }
+]

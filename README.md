@@ -3,6 +3,8 @@
 
 Welcome to the **Docker Compose Collection** repository! This repository contains a set of preconfigured Docker Compose files to help you quickly spin up various services with minimal effort. Whether you're developing locally, testing, or deploying services, these configurations are designed to save you time and hassle.
 
+**[Search the Compose catalog](https://alisharify7.github.io/preconfigured-docker-compose/)** by service name or category.
+
 A curated collection of **Docker Compose** configurations for popular self-hosted services.
 
 ---
@@ -89,6 +91,7 @@ A curated collection of Docker Compose files for self-hosting essential services
 
 ### 🔍 [Search Platform](./search/)
 - [Elasticsearch](./search/elasticsearch) – Full-text search engine
+- [Meilisearch](./search/meilisearch) – Search engine with a development-ready Compose example
 
 ---
 
@@ -102,7 +105,7 @@ A curated collection of Docker Compose files for self-hosting essential services
 We welcome contributions!
 
 - See [CONTRIBUTING.md](./CONTRIBUTING.md) for English instructions.
-- برای راهنمای فارسی، به [CONTRIBUTING-fa.md](./CONTRIBUTING-fa.md) مراجعه کنید.
+- برای راهنمای فارسی، به [CONTRIBUTING-fa.md](./CONTRIBUTING/CONTRIBUTING-fa.md) مراجعه کنید.
 
 ---
 
@@ -121,13 +124,36 @@ Before using these Docker Compose files, ensure you have the following installed
 - [Docker](https://docs.docker.com/get-docker/)
 - [Docker Compose](https://docs.docker.com/compose/install/)
 
+Each service directory is an independent stack. For example, to run Meilisearch:
+
+```sh
+cd search/meilisearch
+cp .env.sample .env
+# Replace MEILI_MASTER_KEY in .env with a long random value.
+docker compose config
+docker compose up -d
+```
+
+Open <http://localhost:7700>. Run `docker compose down` in the same directory to stop it. Other examples may require different environment values, ports, or setup; review each Compose file and `.env.sample` before running it. The sample values are for local development and must be changed before exposing a service publicly.
+
+### Search website
+
+The GitHub Pages site is built from the Compose files on every push to `main` by [the Pages workflow](./.github/workflows/pages.yml). In repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. To preview the site locally:
+
+```sh
+python3 scripts/build_catalog.py
+python3 -m http.server 8000 --directory docs
+```
+
+Then open <http://localhost:8000>.
+
 ---
 
 ## 🛠 **Customization**
 
 Each Docker Compose file is designed to be easily customizable. You can modify the following:
 
-- **Environment Variables**: Edit the `.env` file or directly modify the `environment` section in the `docker-compose.yml` file.
+- **Environment Variables**: Copy the service's `.env.sample` to `.env` where provided, then edit its values or the Compose file's `environment` section.
 - **Ports**: Change the port mappings in the `ports` section to avoid conflicts or match your requirements.
 - **Volumes**: Adjust the volume mappings to persist data or use specific directories on your host machine.
 
